@@ -1,16 +1,19 @@
 # homebrew-cattery
 
-The Homebrew tap of [Cattery](https://github.com/lambdalisue/cattery), a GUI
-terminal app built on the felis terminal daemon.
+[Cattery](https://github.com/lambdalisue/cattery) has moved to
+[lambdalisue/homebrew-tap](https://github.com/lambdalisue/homebrew-tap), which
+holds every project of the author. This tap no longer ships it.
+
+To install it:
 
 ```sh
-brew install --cask lambdalisue/cattery/cattery
+brew install --cask lambdalisue/tap/cattery
 ```
 
-The cask follows Cattery's releases: each release dispatches the version and
-the disk image's checksum here, and `.github/workflows/update.yml` writes them
-into `Casks/cattery.rb`.
+To move an install made from this tap:
 
-Cattery is for Apple silicon Macs. It is signed by a self-signed
-certificate, not by an Apple Developer ID, so the cask removes the
-quarantine attribute after installing it.
+```sh
+brew tap lambdalisue/tap
+brew reinstall --cask lambdalisue/tap/cattery
+brew untap lambdalisue/cattery
+```
